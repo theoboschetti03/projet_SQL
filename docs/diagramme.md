@@ -17,6 +17,7 @@ erDiagram
 
     FILM {
         int id_film PK
+        int annee_sortie "NOT NULL"
         string nom "NOT NULL"
         int duree_minutes "NOT NULL, > 0"
         string genre "NOT NULL"
@@ -29,7 +30,6 @@ erDiagram
         decimal prix "NOT NULL, >= 0"
         int places_réservées "places maximum de la salle"
         datetime date_heure_debut "NOT NULL"
-        datetime date_heure_fin "NOT NULL, > début"
     }
 
     CINEMA ||--|{ SALLE : "possède (1..n)"
@@ -38,4 +38,8 @@ erDiagram
 ```
 
 ## Cardinalités
-<!-- Lisez chaque relation dans les deux sens, en français. -->
+Un cinéma possède une ou plusieurs salles, mais une salle est dans un seul cinéma.
+Une salle peut accueillir 1, plusieurs voir pas de séances.
+Une séance a lieu dans 1 salle
+Un film ne peut avoir aucune ou plusieurs séances
+Une séance projette un seul film
