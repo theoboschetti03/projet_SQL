@@ -59,3 +59,30 @@ CREATE TABLE films(
     CHECK(durée_min > 0 OR durée_min IS NULL),
     CHECK(annee_sortie > 0 OR annee_sortie IS NULL)
 );
+
+CREATE VIEW v_cinema AS 
+SELECT 
+    c.nom AS cinema 
+    FROM cinema;
+
+
+CREATE VIEW v_film AS 
+SELECT 
+film.nom AS film, 
+film.genre AS genre,
+film.durée_min AS duree_min
+FROM films f;
+
+CREATE VIEW v_seance AS
+SELECT
+    c.nom              AS cinema,
+    s.nom              AS salle,
+    f.nom              AS film,
+    se.heure_debut     AS debut,
+    s.places           AS capacite,
+    se.places_réservées AS places_vendues,
+    se.prix            AS prix
+FROM séance se
+JOIN salle  s ON s.id_salle   = se.id_salle
+JOIN cinema c ON c.id_cinema  = s.id_cinema
+LEFT JOIN films f ON f.id_séance = se.id_séance;
