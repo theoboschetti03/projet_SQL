@@ -9,24 +9,24 @@ INSERT INTO cinema (nom) VALUES
   ('Étoile Lumière');
 
 INSERT INTO salle (id_cinema, nom, places) VALUES
-  (1, 'Salle 1', 120),
-  (1, 'Salle 2',  80),
-  (2, 'Salle 1', 150),
-  (2, 'Salle 2',  60),
-  (3, 'Salle 1', 200),
-  (3, 'Salle 2', 100);
+  (1, 'Bleue', 120),
+  (2, 'Rouge',  80),
+  (3, 'Verte', 150),
+  (1, 'Jaune',  60),
+  (2, 'Grise', 200),
+  (3, 'Noire', 100);
 
-INSERT INTO film (nom, genre, duree_minutes, annee_sortie) VALUES
+INSERT INTO film (nom, genre, durée_min, annee_sortie) VALUES
   ('La revanche des siths',            'Science-fiction',     140, 2005),
   ('Gladiator',                        'Action',              155, 2000),
-  ('L Odysée',                         'Peplum mythologique', 173, 2026),
+  ('L Odysée',                         'Peplum-mythologique', 173, 2026),
   ('La cité de la peur',               'Comédie',             100, 1994),
-  ('Le comte de Monte-Christo',        'Science-fiction',     178, 2024),
+  ('Le comte de Monte-Cristo',         'Drame',               178, 2024),
   ('Shining',                          'Horreur',             146, 1980),
   ('Conjuring : les dossiers Warren',  'Thriller',            112, 2013),
-  ('Irréversible',                     'Drame',               97, 2002);
+  ('Irréversible',                     'Drame',                97, 2002);
 
-INSERT INTO seance (id_salle, id_film, prix, places_reservees, date_heure_debut) VALUES
+INSERT INTO séance (id_salle, id_film, prix, places_réservées, heure_debut) VALUES
   (1, 1,  9.50,  45, '2027-01-11 14:00'),  
   (1, 2, 11.00, 110, '2027-01-11 20:30'),  
   (2, 3,  8.00,  30, '2027-01-12 16:15'),  

@@ -9,36 +9,36 @@
 
 -- @refuse prix négatif
 INSERT INTO seance (id_salle, id_film, prix, places_reservees, date_heure_debut)
-SELECT (SELECT MIN(id_salle) FROM salle), (SELECT MIN(id_film) FROM film),
-       -1.00, 0, '2027-01-12 10:00';
+VALUES (1, 1, -1, 0, '2027-01-12 10:00');
 
--- @refuse capacité de salle nulle
+-- @refuse salle de capacité 0
 INSERT INTO salle (id_cinema, nom, places)
-SELECT MIN(id_cinema), 'Salle vide', 0 FROM cinema;
+VALUES (1, 'Salle vide', 0);
 
--- @refuse durée de film nulle
+-- @refuse film de durée 0
 INSERT INTO film (nom, genre, duree_minutes, annee_sortie)
 VALUES ('Film sans durée', 'Drame', 0, 2000);
 
--- @refuse capacité de salle négative
-INSERT INTO salle (id_cinema, nom, places)
-SELECT MIN(id_cinema), 'Salle négative', -10 FROM cinema;
+-- @refuse deux cinémas de même nom
+INSERT INTO cinema (nom) VALUES ('Le Grand Écran');
 
+
+-- @refuse séance dans une salle inexistante
 INSERT INTO seance (id_salle, id_film, prix, places_reservees, date_heure_debut)
-SELECT (SELECT MIN(id_salle) FROM salle), (SELECT MIN(id_film) FROM film),
-       9.00, -1, '2027-01-12 10:00';
+VALUES (999, 1, 9, 0, '2027-01-12 10:00');
 
 -- @refuse séance sans date de début
 INSERT INTO seance (id_salle, id_film, prix, places_reservees, date_heure_debut)
-SELECT (SELECT MIN(id_salle) FROM salle), (SELECT MIN(id_film) FROM film),
-       9.00, 0, NULL;
--- @accepte séance à prix inconnu
--INSERT INTO seance (id_salle, id_film, prix, places_reservees, date_heure_debut)
-SELECT (SELECT MIN(id_salle) FROM salle), (SELECT MIN(id_film) FROM film),
-       NULL, 0, '2027-01-12 10:00';
+VALUES (1, 1, 9, 0, NULL);
 
-
--- @accepte séance gratuite (prix = 0)
+-- @refuse plus de places vendues que dans la salle
 INSERT INTO seance (id_salle, id_film, prix, places_reservees, date_heure_debut)
-SELECT (SELECT MIN(id_salle) FROM salle), (SELECT MIN(id_film) FROM film),
-       0, 0, '2027-01-12 11:00';
+VALUES (1, 1, 9, 121, '2027-01-12 10:00');
+
+-- @accepte même nom de salle dans un autre cinéma
+INSERT INTO salle (id_cinema, nom, places)
+VALUES (2, 'Salle Verte', 50);
+
+-- @accepte salle d'une seule place
+INSERT INTO salle (id_cinema, nom, places)
+VALUES (1, 'Salle 3', 1); 
