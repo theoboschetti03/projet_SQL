@@ -31,6 +31,6 @@ description.md, diagramme.md (Mermaid avec cardinalités) et README.md : règles
    En me baladant dans le code, j ai trouvé que une séance pouvait etre plus remplie que la salle alors que ce n est normalement pas possible, et j ai aussi vu que 2 séances peuvent se chevaucher dans la même salle, alors que ce n est normalement pas possible non plus.
 
 4. **Ce que j'ai gardé, corrigé ou rejeté, et pourquoi** :
-Je n ai rien rejeté car il y  a beaucoup plus de de=étails dans les séances, les queries sont différentes et l ia a vraiment utilisé les cinémase dijon pour faire la seed, ce que je trouve intéressant car ce n est absolument pas la meme chose que ce que j ai mis dans mon projet.
+Je n ai rien rejeté car il y  a beaucoup plus de détails dans les séances, les queries sont différentes et l ia a vraiment utilisé les cinémase dijon pour faire la seed, ce que je trouve intéressant car ce n est absolument pas la meme chose que ce que j ai mis dans mon projet.
 5. **Ce que j'aurais dû préciser dans le prompt** :
 J aurais du preciser la version de postgre SQL car il m a dit qu il avait utilisé la version 16 et pas la version 18, j aurai du lui préciser qu il aurait pu faire plus simple car je pense que quelques requetes qu il a utilisé sont trop complexe comparé au cours, avec des ntoions que l on a pas vu encore.
